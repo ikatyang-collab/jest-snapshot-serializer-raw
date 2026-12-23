@@ -8,8 +8,8 @@
     "jest-snapshot-serializer"
   ],
   "exports": {
-    ".": "./lib/index.js",
-    "./always": "./lib/always.js"
+    ".": "./dist/index.js",
+    "./always": "./dist/always.js"
   },
   "repository": "https://github.com/ikatyang/jest-snapshot-serializer-raw",
   "homepage": "https://github.com/ikatyang/jest-snapshot-serializer-raw#readme",
@@ -28,6 +28,7 @@
   "devDependencies": {
     "@vitest/coverage-v8": "0.33.0",
     "prettier": "3.10.3",
+    "release-it": "21.3.0",
     "standard-version": "9.5.0",
     "typescript": "5.9.3",
     "vite": "6.4.6",
@@ -37,8 +38,7 @@
     "node": ">=16"
   },
   "files": [
-    "/lib/**/*",
-    "/CHANGELOG.md",
+    "/dist/**/*",
     "/ThirdPartyNoticeText.txt"
   ],
   "packageManager": "yarn@4.19.0"
