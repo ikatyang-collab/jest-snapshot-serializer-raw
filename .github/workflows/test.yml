@@ -1,29 +1,49 @@
+name: CI
+
 on:
   push:
     branches:
-      - master
+      - main
       - release-*
   pull_request:
     branches:
-      - master
+      - main
       - release-*
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: pnpm run lint
-  build:
+      - run: yarn lint
+
+  preview:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: pnpm run build
+      - run: yarn build
+      - if: ${{ !github.event.repository.fork }}
+        run: npx pkg-pr-new publish --compact
+
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - 'ubuntu-latest'
+          - 'macos-latest'
+          - 'windows-latest'
+        node-version:
+          - '27'
+          - '26'
+          - '24'
+          - '22'
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: pnpm run test
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: yarn test

@@ -1,13 +1,17 @@
 name: setup
 description: setup
+inputs:
+  node-version:
+    description: 'Node.js version'
+    default: ''
 runs:
   using: composite
   steps:
-    - uses: pnpm/action-setup@v2
-    - uses: actions/setup-node@v3
+    - uses: actions/setup-node@v7
       with:
-        cache: pnpm
-        node-version: '18'
+        cache: yarn
         registry-url: 'https://registry.npmjs.org'
-    - run: pnpm install
+        node-version: ${{ inputs.node-version }}
+        allow-alpha: true
+    - run: yarn install
       shell: bash

@@ -1,4 +1,10 @@
-/.vscode/
-/coverage/
-/lib/
-/node_modules/
+coverage/
+dist*/
+node_modules/
+.vscode/settings.json
+**/.yarn/*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+**/.pnp.*
