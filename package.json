@@ -20,7 +20,6 @@
   },
   "license": "MIT",
   "scripts": {
-    "prepack": "pnpm run build",
     "lint": "prettier --check .",
     "test": "vitest",
     "build": "tsc -p ./tsconfig.build.json",
