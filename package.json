@@ -11,8 +11,8 @@
     ".": "./dist/index.js",
     "./always": "./dist/always.js"
   },
-  "repository": "https://github.com/ikatyang/jest-snapshot-serializer-raw",
-  "homepage": "https://github.com/ikatyang/jest-snapshot-serializer-raw#readme",
+  "repository": "https://github.com/ikatyang-collab/jest-snapshot-serializer-raw",
+  "homepage": "https://github.com/ikatyang-collab/jest-snapshot-serializer-raw#readme",
   "author": {
     "name": "Ika",
     "email": "ikatyang@gmail.com",
@@ -23,13 +23,12 @@
     "lint": "prettier --check .",
     "test": "vitest",
     "build": "tsc -p ./tsconfig.build.json",
-    "release": "standard-version"
+    "release": "release-it"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.1.2",
     "prettier": "3.10.3",
     "release-it": "21.3.0",
-    "standard-version": "9.5.0",
     "typescript": "6.0.3",
     "vite": "8.4.5",
     "vitest": "5.1.2"
