@@ -1,7 +1,7 @@
 {
   "name": "jest-snapshot-serializer-raw",
   "type": "module",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "jest snapshot serializer for reducing escapes in the snapshot file",
   "keywords": [
     "jest",
