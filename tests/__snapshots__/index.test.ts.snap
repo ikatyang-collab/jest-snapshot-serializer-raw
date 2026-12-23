@@ -7,7 +7,7 @@ paragraph "one"
 `;
 
 exports[`before 1`] = `
-"paragraph \\"one\\"
+"paragraph "one"
 
-'paragraph' \\\\two\\\\"
+'paragraph' \\two\\"
 `;
